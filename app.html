@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slogan Studio</title>
+<style>
+body{font-family:Georgia,serif;background:#fdf2f5;color:#33222a;margin:0;padding:32px 16px}
+.box{max-width:640px;margin:auto;background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 24px rgba(176,74,107,.18)}
+h1{color:#b04a6b;margin-top:0}
+label{display:block;margin:14px 0 4px;font-weight:bold}
+input,select{width:100%;padding:10px;border:1px solid #e5b7c6;border-radius:8px;font-size:1rem;box-sizing:border-box}
+button{background:#b04a6b;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;cursor:pointer;margin:16px 8px 0 0}
+button:hover{background:#933a58}
+#slogan{font-size:1.5rem;text-align:center;padding:24px 8px;color:#7a2c47;min-height:2em}
+a{color:#b04a6b}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Slogan Studio</h1>
+<p>Type in a product and who it's for. I'll spin up a slogan, marketing-class style. Keep clicking for new ones, and save your favorites.</p>
+<label for="product">Product or cause</label>
+<input id="product" placeholder="e.g. Christmas for Kids">
+<label for="audience">Who is it for?</label>
+<input id="audience" placeholder="e.g. Utah families">
+<label for="vibe">Vibe</label>
+<select id="vibe">
+<option value="warm">Warm and hopeful</option>
+<option value="bold">Bold</option>
+<option value="funny">Funny</option>
+</select>
+<button onclick="makeSlogan()">Make my slogan</button>
+<button onclick="saveFavorite()">Save favorite</button>
+<div id="slogan">Your slogan will appear here.</div>
+<h2>Favorites</h2>
+<ul id="favorites"></ul>
+<p><a href="scratch.html">Back to my scratch page</a> · <a href="index.html">Home</a></p>
+</div>
+<script>
+var templates = {
+  warm: ["{product}: made with {audience} in mind.","Be the reason {audience} smile. {product}.","{product} — because {audience} deserve a little more good.","For {audience}, with love: {product}."],
+  bold: ["{product}. No excuses. Just results for {audience}.","{audience} don't wait. Neither does {product}.","Think bigger. Choose {product}.","{product}: the name {audience} will remember."],
+  funny: ["{product}: now with 100% more {audience} approved.","Warning: {product} may cause happy {audience}.","{audience} tried the rest. Then they found {product}.","{product} — it's like a hug, but for {audience}."]
+};
+var current = "";
+function makeSlogan() {
+  var product = document.getElementById("product").value.trim() || "Your Idea";
+  var audience = document.getElementById("audience").value.trim() || "everyone";
+  var vibe = document.getElementById("vibe").value;
+  var list = templates[vibe];
+  var pick = list[Math.floor(Math.random() * list.length)];
+  current = pick.split("{product}").join(product).split("{audience}").join(audience);
+  document.getElementById("slogan").textContent = current;
+}
+function saveFavorite() {
+  if (!current) { return; }
+  var li = document.createElement("li");
+  li.textContent = current;
+  document.getElementById("favorites").appendChild(li);
+}
+</script>
+</body>
+</html>
